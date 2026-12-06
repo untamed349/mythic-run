@@ -785,7 +785,7 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
     <button class="lk" id="tutB">Play the tutorial</button>
     <ul class="rules">
       <li><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="#45c8d8"/></svg><span>Each rune is a note of the song. Strike its drum as it crosses the line.</span></li>
-      <li><svg viewBox="0 0 40 40"><path d="M4 20 16 8v7h20v10H16v7z" fill="#ff5436"/></svg><span>AG hunts you from behind. Clean hits drive it back; misses let it close.</span></li>
+      <li><svg viewBox="0 0 40 40"><path d="M4 20 16 8v7h20v10H16v7z" fill="#ff5436"/></svg><span>AG hunts you from behind, a step closer for every life it takes. A flawless phrase buys one back.</span></li>
       <li><svg viewBox="0 0 40 40"><rect x="4" y="16" width="32" height="9" rx="3" fill="#ffc94a"/></svg><span>Hits keep the melody playing and lay the road. Misses mute it and crack the road.</span></li>
       <li><svg viewBox="0 0 40 40"><path d="M20 2l4 11 11-5-5 11 9 5-11 3 2 11-10-6-10 6 2-11-11-3 9-5-5-11 11 5z" fill="#efe9ff"/></svg><span>A thorn beside a rune punishes the wrong drum.</span></li>
       <li><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#fff8d6" stroke-width="4"/></svg><span>Hits earn shards for the store. A ringed rune hides a relic.</span></li>
@@ -866,6 +866,9 @@ const GAPMAX=6, HUNT='#ff5436', HEARTS=3;
 /* How far behind the strike line the runner sits, in columns. Keeping him clear of the left edge
    is what gives the hunter room to close and fall back where you can see it happen. */
 const RO=-2;
+/* The hunter is the life bar. Three lives and it is a shape at the edge of sight, one and it is
+   on your heels, none and it has you. Nothing else moves it. */
+const gapFor=h=>Math.max(0,(GAPMAX-0.8)*h/HEARTS);
 /* The tutorial is nine short lessons, each two bars of sixteen steps. A digit is the drum
    the rune calls for, a dot is a rest. Nothing here can hurt you. */
 const TUTOR=[
@@ -876,8 +879,8 @@ const TUTOR=[
  {t:'On the beat',b:'Dead on the line reads Perfect and pays double. Early or late still lays the stone.',bars:['0.1.2.1.0.1.2.1.','0.2.1.2.0.1.2.0.']},
  {t:'Keep the chain',b:'Ten clean in a row doubles your score. Thirty and the runner starts showing off.',bars:['0121012101210121','2101210121012102']},
  {t:'Thorns',b:'A thorn waits beside the rune. Strike the drum the rune shows and it cannot touch you.',bars:['0...2...1...2...','0...1...2...1...'],thorn:1},
- {t:'The hunter',b:'AG is behind you. Clean hits drive it back, misses let it close. It must never reach you.',bars:['0.1.2.1.0.1.2.1.','0.1.2.1.0.2.1.0.'],hunt:1.8},
- {t:'Go',b:'That is the whole game. Name the drum, keep the chain, stay ahead of it.',bars:['0.1.2.1.0.1.2.1.','0.1.2.0.........']}
+ {t:'The hunter',b:'AG is behind you, and it moves on your lives: lose one and it gains ground, lose the last and it has you.',bars:['0.1.2.1.0.1.2.1.','0.1.2.1.0.2.1.0.'],hunt:1.8},
+ {t:'Go',b:'That is the whole game. Name the drum, keep the chain, and a flawless phrase buys a life back.',bars:['0.1.2.1.0.1.2.1.','0.1.2.0.........'],hunt:5.2}
 ];
 const mf=m=>440*Math.pow(2,(m-69)/12);
 /* A minor pentatonic, A3..G5. Low three notes = Earth, middle four = Storm, top three = Sun. */
@@ -1195,7 +1198,7 @@ function reset(idle){
      mode:tut?'tutor':st?'story':'endless',tut,iss:st,ci:si,li:li,tier:st?lvTier(si,li):0.5,boss:si===BOSS&&!!st,
      limit:(!idle&&st)?sect:0,tailed:false,misses:0,done:false,
      th:th,sky:pal?pal.sky:g.sky,ac:pal?pal.ac:g.sky[2],crew:st?{body:st.body,scarf:st.scarf,hue:CREWHUE[si],glow:si===BOSS?'rainbow':0}:null,
-     hunt:!idle&&!tut,shift:0,total:0,gap:GAPMAX*0.88,gapT:0,gapWarn:0,caught:false,teach:null,teachPtr:0,
+     hunt:!idle&&!tut,shift:0,total:0,gap:gapFor(HEARTS),gapT:0,tutHold:null,caught:false,teach:null,teachPtr:0,
      paused:false,pauseT:0,nextTrick:0,maxH:HEARTS,
      hearts:HEARTS,perf:0,found:[],score:0,streak:0,chants:0,hits:0,sh:0,lastH:1,trick:null,tIdx:-99,dts:[],floats:[],parts:[],banner:null,shake:-9,endT:0,rings:[]};
   for(let k=0;k<8;k++){G.steps.push({t:G.nextT,iv,k,barN:0,count:true,note:-1,d:1,haz:[0,0,0],state:idle?'carry':'rest',h:1,q:'',bt:-9,ph:null,end:false});G.nextT+=iv}
@@ -1275,7 +1278,8 @@ function burst(x,y,color,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=4
 function hurt(){
   if(G.tut)return;
   G.hearts--;G.streak=0;G.shake=nowT();buzz(45);
-  if(G.hearts<=0)endRun();
+  if(G.hearts<=0){G.caught=true;G.gap=0;buzz(90);endRun()}
+  else if(G.hearts===1)G.banner={title:'One life left',sub:'it is right behind you',t:nowT()};
 }
 function finish(win){
   G.endT=nowT();G.over=true;G.done=true;
@@ -1306,13 +1310,13 @@ function finish(win){
         if(st.u)note+=' '+g.name+' is yours in endless now.';
       }
       if(sn<3)note+=' Next star: '+(sc<goal?goal.toLocaleString()+' points':'under '+(al+1)+' mistakes')+'.';
-    }else if(G.caught){head='Caught';note='The hunter ran '+st.who+' down in '+st.t+'. Clean hits are what keep it behind you.'}
+    }else if(G.caught){head='Caught';note='AG ran '+st.who+' down in '+st.t+'. It closes a step with every life it takes.'}
     else{head='Level '+(ci+1)+'-'+(lv+1)+' failed';note='The road gave way under '+st.who+' in '+st.t+'.'}
   }else{
     post=sc>(+S.best[g.id]||0);
     if(post)S.best[g.id]=sc;
     if(G.caught)head='Caught';
-    note=n+' notes and '+ch+' chants on '+g.name+(G.caught?'. The hunter closed the gap.':post&&sc?'. A new best.':'.');
+    note=n+' notes and '+ch+' chants on '+g.name+(G.caught?'. AG took the last life and closed in.':post&&sc?'. A new best.':'.');
   }
   if(!G.tut){
     rollDay();
@@ -1344,9 +1348,9 @@ const endRun=()=>finish(false);
 const issueDone=()=>finish(true);
 function finishPhrase(ph){
   if(!ph||ph.got<ph.total)return;
-  G.chants++;G.score+=100*mult();G.sh+=1+(ph.perf===ph.total?2:0);G.gap+=ph.perf===ph.total?1:0.55;
+  G.chants++;G.score+=100*mult();G.sh+=1+(ph.perf===ph.total?2:0);
   let sub='+'+100*mult();
-  if(ph.perf===ph.total&&G.hearts<5){G.hearts++;sub='Flawless. A heart returns.'}
+  if(ph.perf===ph.total&&G.hearts<G.maxH){G.hearts++;sub='Flawless. A heart returns.'}
   G.banner={title:ph.name,sub,t:nowT()};
 }
 /* Learn the player's device delay from their own hits and fold it into the offset. */
@@ -1366,19 +1370,18 @@ function resolve(s,h,dt){
     if(mult()>pm&&mult()>=3)G.banner={title:mult()>=4?'Mythic flow':'Acrobatics',
       sub:'×'+mult()+' · the runner takes flight',t:nowT()};
     G.score+=(perfect?20:10)*mult();s.ph.got++;if(perfect){s.ph.perf++;G.perf++}buzz(perfect?13:7);
-    G.gap+=perfect?0.17:0.12;
     if(s.relic)foundRelic(h);
     leadOn(true);burst(buildX,topY(h)-18,C[h],perfect?12:6);
     float(perfect?'Perfect':dt<0?'Early':'Late',perfect?C[2]:INK,h);
   }else if(s.haz[h]){
-    s.state='cursed';leadOn(false);float('Thorned',THORN,h);G.misses++;G.gap-=0.9;
+    s.state='cursed';leadOn(false);float('Thorned',THORN,h);G.misses++;
     burst(buildX,topY(h),THORN,14);noise(master,0.25,0.4,actx.currentTime,'bandpass',500);hurt();
-  }else{s.state='cracked';leadOn(false);G.streak=0;G.misses++;G.gap-=0.6;float('Wrong drum',THORN,h)}
+  }else{s.state='cracked';leadOn(false);G.streak=0;G.misses++;float('Wrong drum',THORN,h)}
 }
 function miss(s){
   s.state='cracked';s.h=G.lastH;s.bt=nowT();leadOn(false);
   float(s.ph.warm?'Missed (free)':'Missed',THORN,s.h);
-  if(s.ph.warm)G.streak=0;else{G.misses++;G.gap-=0.6;hurt()}
+  if(s.ph.warm)G.streak=0;else{G.misses++;hurt()}
 }
 function hit(h){
   const p=$('pad'+h);p.classList.add('hit');setTimeout(()=>p.classList.remove('hit'),90);
@@ -1410,18 +1413,14 @@ function update(t){
   while(G.teachPtr<G.steps.length&&G.steps[G.teachPtr].t<=t){
     const s=G.steps[G.teachPtr];
     if(s.teach)G.teach={title:s.teach[0],body:s.teach[1],t};
-    if(s.hunt!==undefined){G.hunt=true;G.gap=s.hunt;G.gapT=t}
+    if(s.hunt!==undefined){G.hunt=true;G.tutHold=s.hunt;G.gapT=t}
     G.teachPtr++;
   }
   if(G.hunt&&!G.over){
     /* It gains on you a little every second and harder on the later chapters; the only answer is clean play. */
     const dt=G.gapT?Math.min(0.3,t-G.gapT):0;G.gapT=t;
-    if(G.cur+G.shift>=8)G.gap-=dt*(0.08+0.07*(G.tier||0.5));
-    G.gap=Math.min(GAPMAX,G.gap);
-    if(G.tut)G.gap=Math.max(0.6,G.gap);
-    else if(G.gap<=0){G.gap=0;G.caught=true;G.shake=t;buzz(90);endRun()}
-    if(G.gap<2.2&&!G.gapWarn&&!G.over){G.gapWarn=1;G.banner={title:'It has your scent',sub:'clean hits drive it back',t};buzz(30)}
-    else if(G.gap>3.1)G.gapWarn=0;
+    const tg=G.tutHold!=null?G.tutHold:gapFor(G.hearts);
+    G.gap+=(tg-G.gap)*Math.min(1,dt*(tg<G.gap?4.5:1.6));
   }
   while(G.carryPtr<G.steps.length&&G.steps[G.carryPtr].t<=t){
     const s=G.steps[G.carryPtr];if(s.note<0){s.state='carry';s.h=G.lastH;s.bt=t}G.carryPtr++;
@@ -2230,7 +2229,7 @@ function draw(t){
   if(!reduce&&!tr)for(let k=2;k>=1;k--)human(t,pos-k*0.22,rx-k*7,runY(pos+ro-k*0.22),sk,0.1,true,null,false,false,0);
   human(t,pos,rx,runY(pos+ro),sk,1,false,tr,false,hop,trickLift(tr));
   const enc=G.hunt?Math.max(0,1-G.gap/GAPMAX):0;
-  if(G.hunt)hunter(t,8+enc*(rx-2),runY(pos+ro),enc);
+  if(G.hunt)hunter(t,8+enc*(rx-2)+Math.sin(t*1.6)*2.5*enc,runY(pos+ro),enc);
   for(const q of G.parts){
     const a2=t-q.t;if(a2>q.life||a2<0)continue;const k=1-a2/q.life;
     cx.globalAlpha=k;cx.fillStyle=q.color;cx.shadowColor=q.color;cx.shadowBlur=8*k;
