@@ -862,7 +862,10 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
 const C=['#e2603f','#45c8d8','#ffc94a'], THORN='#efe9ff', INK='#f6eedb';
 /* The hunter: an AG machine on the runner's heels. The gap is measured in columns of road;
    clean playing opens it, mistakes and the steady drift close it, and nothing left means caught. */
-const GAPMAX=6, HUNT='#ff5436';
+const GAPMAX=6, HUNT='#ff5436', HEARTS=3;
+/* How far behind the strike line the runner sits, in columns. Keeping him clear of the left edge
+   is what gives the hunter room to close and fall back where you can see it happen. */
+const RO=-2;
 /* The tutorial is nine short lessons, each two bars of sixteen steps. A digit is the drum
    the rune calls for, a dot is a rest. Nothing here can hurt you. */
 const TUTOR=[
@@ -1193,8 +1196,8 @@ function reset(idle){
      limit:(!idle&&st)?sect:0,tailed:false,misses:0,done:false,
      th:th,sky:pal?pal.sky:g.sky,ac:pal?pal.ac:g.sky[2],crew:st?{body:st.body,scarf:st.scarf,hue:CREWHUE[si],glow:si===BOSS?'rainbow':0}:null,
      hunt:!idle&&!tut,shift:0,total:0,gap:GAPMAX*0.88,gapT:0,gapWarn:0,caught:false,teach:null,teachPtr:0,
-     paused:false,pauseT:0,nextTrick:0,maxH:st?Math.min(8,4+Math.ceil(sect/2)):5,
-     hearts:st?Math.min(8,4+Math.ceil(sect/2)):5,perf:0,found:[],score:0,streak:0,chants:0,hits:0,sh:0,lastH:1,trick:null,tIdx:-99,dts:[],floats:[],parts:[],banner:null,shake:-9,endT:0,rings:[]};
+     paused:false,pauseT:0,nextTrick:0,maxH:HEARTS,
+     hearts:HEARTS,perf:0,found:[],score:0,streak:0,chants:0,hits:0,sh:0,lastH:1,trick:null,tIdx:-99,dts:[],floats:[],parts:[],banner:null,shake:-9,endT:0,rings:[]};
   for(let k=0;k<8;k++){G.steps.push({t:G.nextT,iv,k,barN:0,count:true,note:-1,d:1,haz:[0,0,0],state:idle?'carry':'rest',h:1,q:'',bt:-9,ph:null,end:false});G.nextT+=iv}
   if(tut){G.tailed=true;tutorChart();G.total=G.steps.length}
   else while(G.steps.length<60)genSection();
@@ -1416,7 +1419,7 @@ function update(t){
     if(G.cur+G.shift>=8)G.gap-=dt*(0.08+0.07*(G.tier||0.5));
     G.gap=Math.min(GAPMAX,G.gap);
     if(G.tut)G.gap=Math.max(0.6,G.gap);
-    else if(G.gap<=0){G.gap=0;G.caught=true;endRun()}
+    else if(G.gap<=0){G.gap=0;G.caught=true;G.shake=t;buzz(90);endRun()}
     if(G.gap<2.2&&!G.gapWarn&&!G.over){G.gapWarn=1;G.banner={title:'It has your scent',sub:'clean hits drive it back',t};buzz(30)}
     else if(G.gap>3.1)G.gapWarn=0;
   }
@@ -1752,7 +1755,7 @@ function trickNow(t,p){
     G.nextTrick=t+4+Math.random()*4;
     return{k,u:0};
   }
-  const idx=Math.floor(p-3);
+  const idx=Math.floor(p+RO);
   if(reduce||idx<=G.tIdx)return null;
   G.tIdx=idx;
   if(G.over||mult()<3||t<G.nextTrick)return null;
@@ -2222,12 +2225,12 @@ function draw(t){
     cx.beginPath();cx.ellipse(buildX,topY(r.h)+8,12+a*110,5+a*36,0,0,6.283);cx.stroke()}
   cx.globalAlpha=1;if(G.rings.length>16)G.rings.splice(0,8);
   }
-  const sk=curSkin(),ro=-3,rx=buildX+ro*colW,tr=trickNow(t,pos);
+  const sk=curSkin(),ro=RO,rx=buildX+ro*colW,tr=trickNow(t,pos);
   const pa=Math.floor(pos+ro),pf=pos+ro-pa,hop=(!tr&&colH(pa)!==colH(pa+1)&&pf>0.12&&pf<0.9)?pf:0;
   if(!reduce&&!tr)for(let k=2;k>=1;k--)human(t,pos-k*0.22,rx-k*7,runY(pos+ro-k*0.22),sk,0.1,true,null,false,false,0);
   human(t,pos,rx,runY(pos+ro),sk,1,false,tr,false,hop,trickLift(tr));
   const enc=G.hunt?Math.max(0,1-G.gap/GAPMAX):0;
-  if(G.hunt)hunter(t,6+enc*(rx+34),runY(pos+ro),enc);
+  if(G.hunt)hunter(t,8+enc*(rx-2),runY(pos+ro),enc);
   for(const q of G.parts){
     const a2=t-q.t;if(a2>q.life||a2<0)continue;const k=1-a2/q.life;
     cx.globalAlpha=k;cx.fillStyle=q.color;cx.shadowColor=q.color;cx.shadowBlur=8*k;
@@ -2279,8 +2282,10 @@ function draw(t){
 
 /* The hunter is a tide of AG that eats the world from behind: a jagged dark front creeping
    in from the left with a single burning eye riding its leading edge. */
-function hunter(t,edge,ry,enc){
-  const k=20+22*enc;
+/* `tip` is where its jaws reach: at a gap of nothing that is the runner himself, which is the
+   moment the run ends, so what you see and what the rules do are the same thing. */
+function hunter(t,tip,ry,enc){
+  const k=20+22*enc,edge=tip-k*0.8;
   cx.save();
   /* the tide of AG it rides in on */
   const grd=cx.createLinearGradient(edge-W*0.5,0,edge,0);
