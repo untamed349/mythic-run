@@ -224,6 +224,19 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:h
 .card2:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(0,0,0,.4)}
 .card2 .tag{position:absolute;right:-4px;top:-4px;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:800;
   background:#ff4d4d;color:#fff;border:2px solid #fff;letter-spacing:.05em}
+/* --- difficulty --- */
+.diffPick{display:flex;gap:8px;width:100%}
+.diffPick button{flex:1;min-width:0;min-height:48px;padding:0 4px;border-radius:14px;cursor:pointer;
+  font-family:var(--display);font-weight:800;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:#fff;border:2px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#3a2a6e,#1a1038);
+  box-shadow:0 0 0 2px rgba(7,3,18,.8),0 4px 0 rgba(7,3,18,.8),inset 0 2px 0 rgba(255,255,255,.18)}
+.diffPick button.on{color:#0c0a1c;border-color:#fff;text-shadow:0 1px 0 rgba(255,255,255,.4);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--dc) 82%,#fff),var(--dc));
+  box-shadow:0 0 0 2px rgba(7,3,18,.8),0 4px 0 rgba(7,3,18,.8),inset 0 2px 0 rgba(255,255,255,.5),
+    0 0 20px color-mix(in srgb,var(--dc) 55%,transparent)}
+.diffPick button:active{transform:translateY(3px);
+  box-shadow:0 0 0 2px rgba(7,3,18,.8),0 1px 0 rgba(7,3,18,.8)}
+#diffNote{margin:-2px 2px 2px;min-height:17px}
 /* --- music store --- */
 /* Laid out like a music app: the balance stays on top, the shelf scrolls in the middle,
    and the player with its buy or play button is docked where the thumb is. */
@@ -595,10 +608,13 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
 .sq:active{transform:rotate(-2deg) translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
 .lockb{position:absolute;right:8px;bottom:8px;width:22px;height:22px;z-index:3}
 /* issues sheet */
-.iss{display:flex;align-items:center;gap:10px;width:100%;padding:7px;cursor:pointer;text-align:left;
-  border:3px solid var(--ink2);background:var(--paper);color:var(--ink2);font-family:var(--body);box-shadow:4px 4px 0 rgba(0,0,0,.55)}
-.iss+.iss{margin-top:9px}
-.iss .th{width:62px;height:48px;flex:none;border:2px solid var(--ink2);position:relative;overflow:hidden;
+.iss{display:flex;align-items:center;gap:11px;width:100%;padding:8px;cursor:pointer;text-align:left;
+  border-radius:16px;border:2px solid rgba(255,255,255,.2);color:var(--ink);font-family:var(--body);
+  background:linear-gradient(170deg,#2b2059,#130d2f);
+  box-shadow:0 0 0 2px rgba(7,3,18,.8),0 4px 0 rgba(7,3,18,.8),inset 0 2px 0 rgba(255,255,255,.14)}
+.iss:active{transform:translateY(3px);box-shadow:0 0 0 2px rgba(7,3,18,.8),0 1px 0 rgba(7,3,18,.8)}
+.iss+.iss{margin-top:10px}
+.iss .th{width:62px;height:48px;flex:none;border-radius:11px;border:2px solid rgba(255,255,255,.3);position:relative;overflow:hidden;
   background:linear-gradient(168deg,var(--a),var(--b) 54%,var(--c))}
 .iss .th .orb{position:absolute;right:9px;top:7px;width:14px;height:14px;border-radius:50%;
   background:radial-gradient(circle at 34% 30%,#fff7e0,var(--c))}
@@ -606,18 +622,22 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
   background:radial-gradient(60% 140% at 25% 130%,rgba(0,0,0,.8) 60%,transparent 61%)}
 .iss .ib{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .iss .ib b{font-family:var(--display);font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.iss .ib i{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6a5a84}
-.iss .num{font-family:var(--display);font-weight:800;font-size:10px;letter-spacing:.08em;color:#fff;padding:2px 6px;
-  background:var(--red2);border-radius:3px;align-self:flex-start}
+.iss .ib i{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.iss .num{font-family:var(--display);font-weight:800;font-size:10px;letter-spacing:.08em;color:#fff;padding:3px 8px;
+  background:linear-gradient(180deg,#d8543c,#a32d1c);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;align-self:flex-start}
 .iss .ip{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-weight:800;font-size:11px;
   letter-spacing:.07em;text-transform:uppercase;text-align:right;max-width:10ch}
-.iss .st{font-size:13px;letter-spacing:.08em;color:#b8860f}
-.iss.locked .st{font-size:10px;color:#6b5f4a}
-.iss .sc{font-weight:600;font-size:10px;color:#6a5a84}
-.iss.locked .sc{color:#6b5f4a}
-.iss[aria-pressed="true"]{border-color:var(--red2);box-shadow:4px 4px 0 var(--red2)}
-.iss.locked{background:#d3c7ac;color:#4f4536}
-.iss.locked .th{filter:grayscale(.7) brightness(.62)}
+.iss .st{font-family:var(--display);font-size:13.5px;letter-spacing:.08em;color:var(--sun);
+  text-shadow:0 0 12px color-mix(in srgb,var(--sun) 45%,transparent)}
+.iss.locked .st{font-size:11px;color:#9b8fbb;text-shadow:none}
+.iss .sc{font-weight:700;font-size:10px;color:var(--dim)}
+.iss.locked .sc{color:#7b6fa0}
+.iss[aria-pressed="true"]{border-color:var(--sun);
+  box-shadow:0 0 0 2px rgba(7,3,18,.8),0 4px 0 rgba(7,3,18,.8),0 0 20px color-mix(in srgb,var(--sun) 45%,transparent),
+    inset 0 2px 0 rgba(255,255,255,.22)}
+.iss.locked{background:linear-gradient(170deg,#241c42,#100c22);color:#9b8fbb;border-color:rgba(255,255,255,.12)}
+.iss.locked .th{filter:grayscale(.65) brightness(.55)}
 /* game over */
 .endcard{position:relative;width:100%;padding:16px 15px 14px;display:flex;flex-direction:column;gap:2px;color:var(--ink);
   border-radius:20px;overflow:hidden;border:2px solid rgba(255,255,255,.2);
@@ -793,6 +813,8 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
 
   <div class="veil" id="songs" hidden><div class="in">
     <div class="bar split"><button class="lk" data-back>Back</button><span class="lbl">Endless</span></div>
+    <div class="diffPick" id="diffPick" role="group" aria-label="Difficulty"></div>
+    <p class="hint" id="diffNote"></p>
     <div id="songList" style="width:100%"></div>
     <p class="hint">Locked songs are freed by story chapters 5 to 7, or bought in the store.</p>
   </div></div>
@@ -918,6 +940,22 @@ const RO=-2;
 /* The hunter is the life bar. Three lives and it is a shape at the edge of sight, one and it is
    on your heels, none and it has you. Nothing else moves it. */
 const gapFor=h=>Math.max(0,(GAPMAX-0.8)*h/HEARTS);
+/* A song can be played three ways. Difficulty moves four things at once: how dense the chart is,
+   how often a thorn sits beside a rune, how wide the window for a Perfect is, and what the notes
+   are worth. Story chapters keep their own curve and ignore all of this. */
+const DIFFS=[
+ {id:'easy',n:'Easy',tier:0.12,thorn:0.45,win:1.35,pay:0.7,c:'#5fd98a',
+  note:'Sparse patterns, a wide window, almost no thorns. Seventy points in the hundred.'},
+ {id:'norm',n:'Normal',tier:0.5,thorn:1,win:1,pay:1,c:'#45c8d8',
+  note:'The song as written. Only Normal runs go to the leaderboard.'},
+ {id:'hard',n:'Hard',tier:0.95,thorn:1.5,win:0.72,pay:1.5,c:'#e2603f',
+  note:'Dense patterns, a tight window, thorns throughout. Half again the points.'}];
+let diff=1;
+try{const raw=localStorage.getItem('mythicRunDiff');
+  if(raw!==null){const d=+raw;if(d>=0&&d<=2)diff=d|0}}catch(e){}
+const saveDiff=()=>{try{localStorage.setItem('mythicRunDiff',String(diff))}catch(e){}};
+/* Normal keeps the bare song id so old bests and the leaderboard still line up. */
+const bestKey=(g,d)=>g.id+((d===undefined?diff:d)===1?'':'|'+DIFFS[d===undefined?diff:d].id);
 /* The tutorial is nine short lessons, each two bars of sixteen steps. A digit is the drum
    the rune calls for, a dot is a rest. Nothing here can hurt you. */
 const TUTOR=[
@@ -1244,7 +1282,8 @@ function reset(idle){
   const st=(!tut&&mode==='story')?STORY[si]:null,g=GENRES[tut?3:(st?st.g:gi)],iv=30/g.bpm;
   const th=tut?'office':(st?st.th:null),pal=th?THEMES[th]:null,sect=st?lvSects(si,li):0;
   G={g,idle:!!idle,over:false,steps:[],sections:0,barN:0,nextT:idle?1:actx.currentTime+0.7,cur:0,missPtr:0,schedPtr:0,carryPtr:0,
-     mode:tut?'tutor':st?'story':'endless',tut,iss:st,ci:si,li:li,tier:st?lvTier(si,li):0.5,boss:si===BOSS&&!!st,
+     mode:tut?'tutor':st?'story':'endless',tut,iss:st,ci:si,li:li,tier:st?lvTier(si,li):(tut?0.5:DIFFS[diff].tier),dif:(st||tut)?null:DIFFS[diff],
+     dkey:(st||tut)?'':bestKey(g),boss:si===BOSS&&!!st,
      limit:(!idle&&st)?sect:0,tailed:false,misses:0,done:false,
      th:th,sky:pal?pal.sky:g.sky,ac:pal?pal.ac:g.sky[2],crew:st?{body:st.body,scarf:st.scarf,hue:CREWHUE[si],glow:si===BOSS?'rainbow':0}:null,
      hunt:!idle&&!tut,shift:0,total:0,gap:gapFor(HEARTS),gapT:0,tutHold:null,
@@ -1306,7 +1345,7 @@ function genSection(){
   const A=mk(),B=mk(),A2=A.slice();
   for(let i=15;i>=0;i--)if(A2[i]>=0){A2[i]=5;break}
   let nA=pick(NAMES),nB;do{nB=pick(NAMES)}while(nB===nA);
-  const thornP=Math.max(0,Math.min(0.5,(G.tier-0.06)*0.75+s*0.04));
+  const thornP=Math.max(0,Math.min(0.56,((G.tier-0.06)*0.75+s*0.04)*(G.dif?G.dif.thorn:1)));
   [[A,nA],[A,nA],[B,nB],[A2,nA]].forEach((pp,j)=>{
     const ph={name:pp[1],total:pp[0].filter(x=>x>=0).length,got:0,perf:0,warm:s===0&&j===0};
     for(let i=0;i<16;i++){
@@ -1377,17 +1416,19 @@ function finish(win){
     }
     else{head='Level '+(ci+1)+'-'+(lv+1)+' failed';note='The road gave way under '+st.who+' in '+st.t+'.'}
   }else{
-    post=sc>(+S.best[g.id]||0);
-    if(post)S.best[g.id]=sc;
+    const bk=G.dkey||g.id;
+    post=sc>(+S.best[bk]||0);
+    if(post)S.best[bk]=sc;
     if(G.caught)head='Caught';
-    note=n+' notes and '+ch+' chants on '+g.name+(G.caught?'. AG took the last life and closed in.':post&&sc?'. A new best.':'.');
+    note=n+' notes and '+ch+' chants on '+g.name+(G.dif?' · '+G.dif.n:'')+
+      (G.caught?'. AG took the last life and closed in.':post&&sc?'. A new best.':'.');
   }
   if(!G.tut){
     rollDay();
     S.day.c.runs=dCount('runs')+1;S.day.c.notes=dCount('notes')+n;
     S.day.c.perf=dCount('perf')+G.perf;S.day.c.chants=dCount('chants')+ch;
   }
-  const gained=G.sh,got=G.found.slice(),tut=G.tut;S.shards+=gained;persist();if(post&&!tut)postScore();
+  const gained=G.sh,got=G.found.slice(),tut=G.tut,lb=!G.dif||G.dif.id==='norm';S.shards+=gained;persist();if(post&&!tut&&lb)postScore();
   fNextFn=tut?()=>{si=0;li=0;mode='story';saveMode();begin()}:null;
   setTimeout(()=>{
     $('fHead').textContent=head;
@@ -1397,7 +1438,7 @@ function finish(win){
     $('fAcc').textContent=(tot?Math.round(n/tot*100):0)+'%';
     $('fChain').textContent=bs;
     countTo($('fScore'),sc);$('fShards').textContent='+'+gained;
-    $('fBest').textContent=st?(+S.sbest[kk]||0):(+S.best[g.id]||0);
+    $('fBest').textContent=st?(+S.sbest[kk]||0):(+S.best[G.dkey||g.id]||0);
     $('fLine').textContent=note;
     const ni=gIdx(ci,lv)+1,nx=(st&&win&&ni<TOTAL)||tut;
     $('fNext').hidden=!nx;
@@ -1413,7 +1454,7 @@ const endRun=()=>finish(false);
 const issueDone=()=>finish(true);
 function finishPhrase(ph){
   if(!ph||ph.got<ph.total)return;
-  G.chants++;G.score+=100*mult();G.sh+=1+(ph.perf===ph.total?2:0);
+  G.chants++;G.score+=Math.round(100*mult()*(G.dif?G.dif.pay:1));G.sh+=1+(ph.perf===ph.total?2:0);
   let sub='+'+100*mult();
   if(ph.perf===ph.total&&G.hearts<G.maxH){G.hearts++;sub='Flawless. A heart returns.'}
   G.banner={title:ph.name,sub,t:nowT()};
@@ -1426,7 +1467,7 @@ function learn(dt){
     try{localStorage.setItem('mythicRunSync',sync)}catch(e){}}
 }
 function resolve(s,h,dt){
-  const perfect=Math.abs(dt)<=0.075;
+  const perfect=Math.abs(dt)<=0.075*(G.dif?G.dif.win:1);
   s.h=h;s.bt=nowT();G.lastH=h;learn(dt);
   G.rings.push({t:s.bt,color:C[h],h});
   if(h===s.d){
@@ -1434,7 +1475,7 @@ function resolve(s,h,dt){
     s.state='built';s.q=perfect?'perfect':'good';G.streak++;G.hits++;
     if(mult()>pm&&mult()>=3)G.banner={title:mult()>=4?'Mythic flow':'Acrobatics',
       sub:'×'+mult()+' · the runner takes flight',t:nowT()};
-    G.score+=(perfect?20:10)*mult();s.ph.got++;if(perfect){s.ph.perf++;G.perf++}buzz(perfect?13:7);
+    G.score+=Math.round((perfect?20:10)*mult()*(G.dif?G.dif.pay:1));s.ph.got++;if(perfect){s.ph.perf++;G.perf++}buzz(perfect?13:7);
     if(s.relic)foundRelic(h);
     leadOn(true);burst(buildX,topY(h)-18,C[h],perfect?18:9);
     /* The strike is the whole game, so it gets a flash, a shove and a shout. */
@@ -2592,10 +2633,12 @@ function cloudSave(){
 }
 function persist(){S.at=Date.now();localSave();cloudSave()}
 function postScore(){
-  if(!scoreRef||!canPost||!Object.keys(S.best).length)return;
+  /* Only the Normal bests are shared: a leaderboard that mixed difficulties would mean nothing. */
+  if(!scoreRef||!canPost||!Object.keys(S.best).some(k=>k.indexOf('|')<0))return;
   if(posting){postDirty=true;return}
   posting=true;
-  scoreRef.set({tag:S.tag||'Runner',s:Object.assign({},S.best),at:Date.now()})
+  const shared={};for(const k in S.best)if(k.indexOf('|')<0)shared[k]=S.best[k];
+  scoreRef.set({tag:S.tag||'Runner',s:shared,at:Date.now()})
     .catch(e=>{if(e&&e.code==='invalid_argument'){canPost=false;if(!$('ranks').hidden)renderRanks()}})
     .then(()=>{posting=false;if(postDirty){postDirty=false;postScore()}});
 }
@@ -2662,9 +2705,18 @@ function renderTracks(){
   em.className=S.chest[hv+1]?'':'shut';d.appendChild(em);
   $('begin').disabled=hl;$('begin').classList.toggle('locked',hl);
   $('hubPrev').hidden=hv<=0;$('hubNext').hidden=hv>=STORY.length-1;
+  const dp=$('diffPick');dp.textContent='';
+  DIFFS.forEach((d,i)=>{
+    const b=document.createElement('button');b.type='button';
+    b.className=i===diff?'on':'';b.style.setProperty('--dc',d.c);b.textContent=d.n;
+    b.setAttribute('aria-pressed',String(i===diff));
+    b.addEventListener('click',()=>{diff=i;saveDiff();renderTracks();buzz(12)});
+    dp.appendChild(b);
+  });
+  $('diffNote').textContent=DIFFS[diff].note;
   const el=$('songList');el.textContent='';
   GENRES.forEach((g,i)=>{
-    const own=owns(g),best=+S.best[g.id]||0;
+    const own=owns(g),best=+S.best[bestKey(g)]||0;
     const b=row('iss'+(own?'':' locked'),g,g.tag,g.name,g.bpm+' bpm');
     b.setAttribute('aria-pressed',String(mode==='endless'&&i===gi));
     b.querySelector('.st').textContent=own?(best?'Best '+best:'New'):'◆ '+g.cost;
@@ -2852,14 +2904,15 @@ function renderStore(){renderMusic();renderSkins()}
 function renderMusic(){
   stSel=Math.max(0,Math.min(GENRES.length-1,stSel));
   const g=GENRES[stSel],own=owns(g),poor=!own&&S.shards<g.cost,on=!!PV&&PV.i===stSel,dk=$('deck');
+  const dn=DIFFS[diff].n;
   /* the featured deck */
   dk.style.cssText=skyVars(g)+';--beat:'+(30/g.bpm).toFixed(3)+'s';
   dk.classList.toggle('playing',on);
   const st=$('dkState'),pick=own&&stSel===gi;
   st.textContent=own?(pick?'Your endless song':'Owned'):'Locked';st.className='chip'+(own?(pick?' pick':' own'):'');
   $('dkName').textContent=g.name;$('dkSub').textContent=g.tag+' · '+g.bpm+' bpm';
-  const best=+S.best[g.id]||0;
-  $('dkLine').textContent=own?(best?'Endless best '+fmt(best):'No endless run yet'):
+  const best=+S.best[bestKey(g)]||0;
+  $('dkLine').textContent=own?(best?dn+' best '+fmt(best):'No '+dn.toLowerCase()+' run yet'):
     poor?'◆ '+fmt(S.shards)+' of '+fmt(g.cost)+' · '+fmt(g.cost-S.shards)+' to go':'You have enough shards';
   $('dkMeter').hidden=own;
   $('dkFill').style.width=own?'0':Math.min(100,Math.round(S.shards/g.cost*100))+'%';
@@ -2876,7 +2929,7 @@ function renderMusic(){
   const sec=(t,r)=>{const d=document.createElement('div');d.className='stSec';
     const b=document.createElement('b'),sp=document.createElement('span');b.textContent=t;sp.textContent=r;d.append(b,sp);a.appendChild(d)};
   const rowOf=i=>{
-    const x=GENRES[i],o=owns(x),p=!o&&S.shards<x.cost,play=!!PV&&PV.i===i,fc=freeAt(x),bs=+S.best[x.id]||0;
+    const x=GENRES[i],o=owns(x),p=!o&&S.shards<x.cost,play=!!PV&&PV.i===i,fc=freeAt(x),bs=+S.best[bestKey(x)]||0;
     const d=document.createElement('div');d.className='trk'+(i===stSel?' on':'')+(play?' playing':'');
     d.style.cssText=skyVars(x)+';--beat:'+(30/x.bpm).toFixed(3)+'s';
     const m=document.createElement('button');m.type='button';m.className='trkMain';
@@ -3080,7 +3133,8 @@ function pauseGame(){
   G.pauseT=nowT();G.paused=true;
   try{actx.suspend()}catch(e){}
   $('resumeB').hidden=false;
-  $('pauseSub').textContent=G.tut?'Tutorial':G.iss?('Chapter '+G.iss.n+' · '+G.iss.t):('Endless · '+G.g.name);
+  $('pauseSub').textContent=G.tut?'Tutorial':G.iss?('Chapter '+G.iss.n+' · '+G.iss.t):
+    ('Endless · '+G.g.name+(G.dif?' · '+G.dif.n:''));
   show('pause');
 }
 function resumeGame(){
