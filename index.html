@@ -9,6 +9,7 @@
   --night:#15102b; --dusk:#2a1c4a; --panel:#211a3d; --line:#3d3166;
   --ink:#f6eedb; --dim:#a79fc4;
   --earth:#e2603f; --storm:#45c8d8; --sun:#ffc94a; --thorn:#efe9ff;
+  --n-cy:#4de3ff; --n-mg:#ff5fd6; --n-gd:#ffd45e; --n-rd:#ff6a4a; --n-gr:#58e89a;
   --display:'Cinzel','Trajan Pro',Georgia,serif;
   --body:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -667,6 +668,147 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
 @media (hover:hover) and (pointer:fine){.pad .k{display:inline-block}}.ban b{font-size:13px}.sq{width:46px;height:46px}.topbar{height:42px}}
 @media (prefers-reduced-motion:reduce){.pad{transition:none}}
 /* Computers and tablets: the game spans the window, menus keep a readable column in the middle. */
+
+/* the screen headers were the last opaque slab; they become lit panes like everything else */
+.shopHead,.shopHead.skinHead{
+  background:linear-gradient(170deg,rgba(26,18,56,.8),rgba(9,6,24,.86))!important;
+  border:1.5px solid color-mix(in srgb,var(--n-cy) 40%,transparent);
+  box-shadow:0 0 16px color-mix(in srgb,var(--n-cy) 16%,transparent),
+             inset 0 0 22px color-mix(in srgb,var(--n-cy) 7%,transparent)}
+.shopHead b{color:var(--n-cy);text-shadow:0 0 16px color-mix(in srgb,var(--n-cy) 55%,transparent)}
+.shopHead.skinHead b{color:var(--n-mg);text-shadow:0 0 16px color-mix(in srgb,var(--n-mg) 55%,transparent)}
+/* ============ neon skin ============
+   Controls stop being moulded plastic and become lit glass: a dark pane, a bright thin rim in
+   one accent colour, a glow outside and a wash of the same colour inside. Pressing one floods
+   the pane with its own colour. Every control sets --nc and inherits the rest. */
+.hb,.tile,.rnd,.pill,.hubNav,.ban,.sq,.lk,.diffPick button{
+  --nc:var(--n-cy);
+  background:rgba(8,5,20,.5)!important;
+  border:1.5px solid color-mix(in srgb,var(--nc) 78%,transparent)!important;
+  color:var(--nc)!important;
+  text-shadow:0 0 9px color-mix(in srgb,var(--nc) 55%,transparent);
+  box-shadow:0 0 11px color-mix(in srgb,var(--nc) 30%,transparent),
+             0 0 2px color-mix(in srgb,var(--nc) 55%,transparent),
+             inset 0 0 13px color-mix(in srgb,var(--nc) 11%,transparent)!important;
+  transition:box-shadow .14s,background .14s,transform .07s}
+.hb:active,.tile:active,.rnd:active,.pill:active,.hubNav:active,.ban:active,.sq:active,.lk:active,
+.diffPick button:active{
+  transform:translateY(1px);
+  background:color-mix(in srgb,var(--nc) 20%,rgba(8,5,20,.6))!important;
+  box-shadow:0 0 22px color-mix(in srgb,var(--nc) 55%,transparent),
+             inset 0 0 22px color-mix(in srgb,var(--nc) 22%,transparent)!important}
+.hb.go,#tutTile{--nc:var(--n-gr)}
+[data-go="ranks"],.rnd[data-go="songs"]{--nc:var(--n-mg)}
+#dailyTile,.pill,.ban.play{--nc:var(--n-gd)}
+.pill[data-go="relics"]{--nc:var(--n-mg)}
+.ban{--nc:var(--n-rd)}
+.ban.blue{--nc:var(--n-cy)}
+.ban,.ban.play{border-radius:12px}
+.ban.play{transform:none;padding:13px 20px}
+.ban.play:active{transform:translateY(1px)}
+.pan>.ban:active{transform:translateY(1px)}
+.heroUI>*,.heroUI>*:active{transform:none}
+/* Light is drawn, not moulded: the icons go back to being lines of it. */
+.hb svg,.tile svg,.rnd svg,.hubNav svg,.sq svg{
+  fill:none!important;stroke:currentColor!important;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px color-mix(in srgb,var(--nc) 75%,transparent))!important}
+.tile i,.rnd i{color:var(--nc);text-shadow:0 0 8px color-mix(in srgb,var(--nc) 60%,transparent)}
+/* panes that hold a reading rather than an action */
+#hearts,#meta,.chapStrip b,.dots,#score,.wal{
+  --nc:var(--n-cy);
+  background:rgba(8,5,20,.5)!important;
+  border:1.5px solid color-mix(in srgb,var(--nc) 55%,transparent)!important;
+  box-shadow:0 0 10px color-mix(in srgb,var(--nc) 22%,transparent),
+             inset 0 0 12px color-mix(in srgb,var(--nc) 9%,transparent)!important}
+#score,.chapStrip b{--nc:var(--n-gd);color:var(--n-gd)!important;
+  text-shadow:0 0 14px color-mix(in srgb,var(--n-gd) 60%,transparent)!important}
+#hearts{--nc:var(--n-rd)}
+#hearts svg{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--n-rd) 80%,transparent))}
+#meta b{text-shadow:0 0 12px color-mix(in srgb,var(--sun) 70%,transparent)}
+#pauseBtn{--nc:var(--n-cy);background:rgba(8,5,20,.5);border:1.5px solid color-mix(in srgb,var(--nc) 60%,transparent);
+  box-shadow:0 0 10px color-mix(in srgb,var(--nc) 25%,transparent)}
+#pauseBtn svg{fill:var(--n-cy);filter:drop-shadow(0 0 4px var(--n-cy))}
+/* rows and cards */
+.iss,.card2,.trk,.sdeck,.mrow,.tk{
+  --nc:var(--n-cy);
+  background:linear-gradient(170deg,rgba(24,17,52,.74),rgba(9,6,24,.82))!important;
+  border:1.5px solid color-mix(in srgb,var(--nc) 34%,transparent)!important;
+  color:var(--ink)!important;
+  box-shadow:0 0 12px color-mix(in srgb,var(--nc) 12%,transparent),
+             inset 0 0 18px color-mix(in srgb,var(--nc) 6%,transparent)!important}
+.iss:active,.card2:active,.trk:active{transform:translateY(1px)}
+.iss[aria-pressed="true"],.trk.on,.tk[aria-pressed="true"]{--nc:var(--n-gd);
+  border-color:color-mix(in srgb,var(--n-gd) 85%,transparent)!important;
+  box-shadow:0 0 20px color-mix(in srgb,var(--n-gd) 40%,transparent),
+             inset 0 0 22px color-mix(in srgb,var(--n-gd) 12%,transparent)!important}
+.iss .th,.card2 .c2art,.trkTh,.byArt,.dkArt{border-color:color-mix(in srgb,var(--n-cy) 45%,transparent)!important}
+.iss .ib i,.iss .sc,.card2 .c2sub,.trkTx i,.trkTx em{color:var(--dim)!important}
+.iss .st{color:var(--n-gd)!important}
+.iss.locked{--nc:#6f68a0}
+.iss.locked .st,.iss.locked .sc{color:#8e86b8!important}
+.iss .num,.card2 .c2top{background:color-mix(in srgb,var(--n-mg) 16%,transparent)!important;
+  color:var(--n-mg)!important;border:1px solid color-mix(in srgb,var(--n-mg) 45%,transparent)!important;
+  text-shadow:0 0 8px color-mix(in srgb,var(--n-mg) 60%,transparent)}
+.card2 .c2top{border-width:0 0 1px 0!important;border-radius:0}
+.card2.own .c2top{background:color-mix(in srgb,var(--n-gr) 15%,transparent)!important;color:var(--n-gr)!important;
+  border-color:color-mix(in srgb,var(--n-gr) 40%,transparent)!important}
+.card2.sel .c2top{background:color-mix(in srgb,var(--n-gd) 16%,transparent)!important;color:var(--n-gd)!important;
+  border-color:color-mix(in srgb,var(--n-gd) 45%,transparent)!important}
+.trkTx b,.card2 .c2name,.iss .ib b{color:var(--ink)!important}
+/* the buttons inside those rows and cards */
+.card2 .c2buy,.trkAct,.dkCta,.dkPrev,.byYes,.byNo,.c2buy.own,.c2buy.no{
+  --nc:var(--n-gd);
+  background:rgba(8,5,20,.45)!important;color:var(--nc)!important;
+  border:1.5px solid color-mix(in srgb,var(--nc) 75%,transparent)!important;
+  text-shadow:0 0 9px color-mix(in srgb,var(--nc) 55%,transparent);
+  box-shadow:0 0 11px color-mix(in srgb,var(--nc) 28%,transparent),
+             inset 0 0 13px color-mix(in srgb,var(--nc) 10%,transparent)!important}
+.trkAct.play,.dkCta.play,.c2buy.own{--nc:var(--n-gr)}
+.trkAct.no,.dkCta.no,.c2buy.no,.byNo,.dkPrev{--nc:#8f88bb}
+.byYes.blue{--nc:var(--n-cy)}
+.card2 .c2buy:active,.trkAct:active,.dkCta:active,.byYes:active,.byNo:active{
+  background:color-mix(in srgb,var(--nc) 20%,rgba(8,5,20,.6))!important;transform:translateY(1px)}
+.buySheet{background:linear-gradient(170deg,rgba(22,15,48,.97),rgba(8,5,22,.98))!important;
+  color:var(--ink)!important;border:1.5px solid color-mix(in srgb,var(--n-cy) 45%,transparent)!important;
+  box-shadow:0 0 34px rgba(77,227,255,.18),0 -8px 40px rgba(0,0,0,.6)!important}
+.buySheet::before{background:color-mix(in srgb,var(--n-cy) 35%,transparent)!important}
+.buySheet h3{color:var(--ink)!important}
+.buySheet p,.buySheet .lbl,.byMath dt{color:var(--dim)!important}
+.byMath{background:rgba(77,227,255,.07)!important;border:1px solid rgba(77,227,255,.18)}
+.byMath dd{color:var(--ink)!important}
+.byMath div+div{border-top-color:rgba(255,255,255,.12)!important}
+.byMath .tot dd{color:var(--n-gd)!important}
+.byMath .short dd{color:var(--n-rd)!important}
+.toast{--nc:var(--n-gr);background:rgba(8,5,20,.9)!important;color:var(--nc)!important;
+  border:1.5px solid color-mix(in srgb,var(--nc) 75%,transparent)!important;
+  box-shadow:0 0 22px color-mix(in srgb,var(--nc) 45%,transparent)!important}
+.toast.plain{--nc:var(--n-cy)}
+/* the end card is a lit frame too */
+.endcard{border:1.5px solid color-mix(in srgb,var(--n-gd) 45%,transparent)!important;
+  box-shadow:0 0 34px color-mix(in srgb,var(--n-gd) 18%,transparent),0 20px 48px rgba(6,3,18,.8)!important}
+.erow b{text-shadow:0 0 10px rgba(255,255,255,.2)}
+/* daily */
+.mrow.full{--nc:var(--n-gr)}
+.dbChest{background:rgba(8,5,20,.5)!important;border:1.5px solid color-mix(in srgb,var(--n-cy) 70%,transparent)!important;
+  box-shadow:0 0 14px color-mix(in srgb,var(--n-cy) 35%,transparent)!important}
+.dbChest.open{border-color:color-mix(in srgb,var(--n-gd) 80%,transparent)!important;
+  box-shadow:0 0 18px color-mix(in srgb,var(--n-gd) 45%,transparent)!important}
+.dbChest svg{stroke:var(--n-cy);filter:drop-shadow(0 0 5px var(--n-cy))}
+.bar2{border:1.5px solid rgba(77,227,255,.35);background:rgba(8,5,20,.6)}
+.bar2 s{background:linear-gradient(180deg,#ffe9a8,var(--n-gd));box-shadow:0 0 14px color-mix(in srgb,var(--n-gd) 70%,transparent)}
+/* the drums are the brightest thing on the board */
+.pad{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent),
+  0 0 18px color-mix(in srgb,var(--c) 14%,transparent)}
+.drum{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 85%,transparent),
+  0 0 0 7px rgba(8,5,20,.8),0 0 0 8.5px color-mix(in srgb,var(--c) 35%,transparent),
+  0 0 30px 6px color-mix(in srgb,var(--c) 45%,transparent),
+  inset 0 -8px 18px rgba(0,0,0,.5),inset 0 6px 14px color-mix(in srgb,var(--c) 45%,#fff)}
+.drum::before{opacity:.5}
+.pad .n{color:var(--c);text-shadow:0 0 12px color-mix(in srgb,var(--c) 65%,transparent)}
+/* headings glow */
+.veil h1{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--sun) 35%,transparent))}
+.lbl{color:var(--n-cy);text-shadow:0 0 10px color-mix(in srgb,var(--n-cy) 45%,transparent)}
+
 @media (min-width:900px){
   #app{max-width:none}
   #pads{align-self:center;width:100%;max-width:720px}
@@ -716,7 +858,7 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
 
   <div class="veil hub" id="start">
     <div class="hubTop">
-      <button class="hb" data-go="tune" aria-label="Settings"><svg viewBox="0 0 24 24"><rect x="3.4" y="5.2" width="17.2" height="3.1" rx="1.55"/><rect x="3.4" y="10.45" width="17.2" height="3.1" rx="1.55"/><rect x="3.4" y="15.7" width="17.2" height="3.1" rx="1.55"/></svg></button>
+      <button class="hb" data-go="tune" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <button class="pill" data-go="store" aria-label="Shards, open the store">
         <span class="pi sh">◆</span><b class="shv">0</b><span class="pp">+</span></button>
       <button class="pill" data-go="relics" aria-label="Relics found">
@@ -724,31 +866,31 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
       <button class="hb go" data-go="store"><span>Store</span></button>
     </div>
     <div class="hubSide l">
-      <button class="tile" id="dailyTile" data-go="daily"><svg viewBox="0 0 24 24"><path d="M7.2 1.8c.72 0 1.3.58 1.3 1.3V4h7v-.9a1.3 1.3 0 1 1 2.6 0V4H19A2.5 2.5 0 0 1 21.5 6.5V8.2h-19V6.5A2.5 2.5 0 0 1 5 4h.9v-.9c0-.72.58-1.3 1.3-1.3Z"/><path d="M2.5 10.2h19v9.3A2.5 2.5 0 0 1 19 22H5a2.5 2.5 0 0 1-2.5-2.5v-9.3Zm8.3 8.5 5.1-5.1-1.9-1.9-3.2 3.2-1.5-1.5-1.9 1.9 3.4 3.4Z"/></svg><i>Daily</i></button>
-      <button class="tile" data-go="ranks"><svg viewBox="0 0 24 24"><path d="M6.2 2.6h11.6v2.1H21a1 1 0 0 1 1 1c0 3.2-1.9 5.8-4.7 6.5a5.9 5.9 0 0 1-3.5 2.6v2.4h2.4c.7 0 1.2.55 1.2 1.2v.8H6.6v-.8c0-.65.55-1.2 1.2-1.2h2.4v-2.4a5.9 5.9 0 0 1-3.5-2.6C3.9 11.5 2 8.9 2 5.7a1 1 0 0 1 1-1h3.2V2.6Zm0 4.2H4.2c.22 1.6.95 2.75 2 3.35V6.8Zm11.6 0v3.35c1.05-.6 1.78-1.75 2-3.35h-2Z"/><rect x="5" y="20.1" width="14" height="2.6" rx="1.3"/></svg><i>Ranks</i></button>
-      <button class="tile" data-go="skins"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.3"/><path d="M12 12.9c-4.5 0-8.2 3-8.2 6.7 0 1 .8 1.8 1.8 1.8h12.8c1 0 1.8-.8 1.8-1.8 0-3.7-3.7-6.7-8.2-6.7Z"/></svg><i>Skins</i></button>
-      <button class="tile" id="tutTile" aria-label="Play the tutorial"><svg viewBox="0 0 24 24"><path d="M2.6 4.5c0-.63.52-1.12 1.15-1.07 2.75.22 5.2.98 6.9 2.3.22.17.35.44.35.72V20c0 .66-.72 1.06-1.28.72-1.7-1.03-3.9-1.55-6.3-1.74a1.1 1.1 0 0 1-1-1.1V4.5Z"/><path d="M21.4 4.5c0-.63-.52-1.12-1.15-1.07-2.75.22-5.2.98-6.9 2.3a.9.9 0 0 0-.35.72V20c0 .66.72 1.06 1.28.72 1.7-1.03 3.9-1.55 6.3-1.74a1.1 1.1 0 0 0 1-1.1V4.5Z"/></svg><i>Learn</i></button>
+      <button class="tile" id="dailyTile" data-go="daily"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg><i>Daily</i></button>
+      <button class="tile" data-go="ranks"><svg viewBox="0 0 24 24"><path d="M7 21h10M12 17v4"/><path d="M6 4h12v5a6 6 0 0 1-12 0Z"/><path d="M6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3"/></svg><i>Ranks</i></button>
+      <button class="tile" data-go="skins"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg><i>Skins</i></button>
+      <button class="tile" id="tutTile" aria-label="Play the tutorial"><svg viewBox="0 0 24 24"><path d="M12 7C10.6 5.6 8.6 5 6 5v12c2.6 0 4.6.6 6 2 1.4-1.4 3.4-2 6-2V5c-2.6 0-4.6.6-6 2Z"/><path d="M12 7v12"/></svg><i>Learn</i></button>
     </div>
     <button class="chapStrip" data-go="map">
       <b id="chapName">Chapter 1</b><i id="chapTitle"></i>
       <span class="dots" id="chapDots"></span>
     </button>
-    <button class="hubNav l" id="hubPrev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M16 3.9 6.8 11.1a1.15 1.15 0 0 0 0 1.8L16 20.1c.79.62 1.95.06 1.95-.9V4.8c0-.96-1.16-1.52-1.95-.9Z"/></svg></button>
-    <button class="hubNav r" id="hubNext" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M8 3.9 17.2 11.1a1.15 1.15 0 0 1 0 1.8L8 20.1c-.79.62-1.95.06-1.95-.9V4.8c0-.96 1.16-1.52 1.95-.9Z"/></svg></button>
+    <button class="hubNav l" id="hubPrev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="hubNav r" id="hubNext" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="hubBottom">
-      <button class="rnd" data-go="map"><svg viewBox="0 0 24 24"><path d="M9 2.6 3.3 4.9A2 2 0 0 0 2 6.8v12.6c0 1 1 1.65 1.9 1.3L9 18.8V2.6Z"/><path d="M11 2.7v16.1l4 1.9V4.6l-4-1.9Z"/><path d="M17 4.7v16.1l3.7-1.5A2 2 0 0 0 22 17.4V4.8c0-1-1-1.65-1.9-1.3L17 4.7Z"/></svg><i>Map</i></button>
+      <button class="rnd" data-go="map"><svg viewBox="0 0 24 24"><path d="m3 7 6-3 6 3 6-3v13l-6 3-6-3-6 3Z"/><path d="M9 4v13M15 7v13"/></svg><i>Map</i></button>
       <button class="ban play" id="begin"><b>Play</b><i id="playSub"></i></button>
-      <button class="rnd" data-go="songs"><svg viewBox="0 0 24 24"><path d="M2.6 5.6c0-1.15 1.3-1.82 2.24-1.16l8.3 5.85a1.6 1.6 0 0 1 0 2.62l-8.3 5.85c-.94.66-2.24 0-2.24-1.16V5.6Z"/><path d="M12.3 5.6c0-1.15 1.3-1.82 2.24-1.16l8.3 5.85a1.6 1.6 0 0 1 0 2.62l-8.3 5.85c-.94.66-2.24 0-2.24-1.16V5.6Z"/></svg><i>Endless</i></button>
+      <button class="rnd" data-go="songs"><svg viewBox="0 0 24 24"><path d="M7 15c3 0 3-6 6-6s3 6 6 6-3 0-6 0-3-6-6-6-3 6-6 6 3 0 6 0Z"/></svg><i>Endless</i></button>
     </div>
   </div>
 
   <div class="veil mapv" id="map" hidden>
     <div class="mapScroll" id="mapScroll"><div class="mapIn" id="mapIn"></div></div>
     <div class="mapTop">
-      <button class="rnd sm" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M16 3.9 6.8 11.1a1.15 1.15 0 0 0 0 1.8L16 20.1c.79.62 1.95.06 1.95-.9V4.8c0-.96-1.16-1.52-1.95-.9Z"/></svg></button>
+      <button class="rnd sm" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <span class="mt"><b id="mapCh">Chapter 1</b><i id="mapLoc">—</i></span>
-      <button class="rnd sm" id="mapPrev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M16 3.9 6.8 11.1a1.15 1.15 0 0 0 0 1.8L16 20.1c.79.62 1.95.06 1.95-.9V4.8c0-.96-1.16-1.52-1.95-.9Z"/></svg></button>
-      <button class="rnd sm" id="mapNext" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M8 3.9 17.2 11.1a1.15 1.15 0 0 1 0 1.8L8 20.1c-.79.62-1.95.06-1.95-.9V4.8c0-.96 1.16-1.52 1.95-.9Z"/></svg></button>
+      <button class="rnd sm" id="mapPrev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rnd sm" id="mapNext" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 
@@ -764,8 +906,8 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
       <p id="fLine"></p>
     </div>
     <div class="ebtns">
-      <button class="sq" data-go="start" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M12 2.6 1.9 11.9a1 1 0 0 0 .68 1.73H4.6V20a1.6 1.6 0 0 0 1.6 1.6h3.3V16h5v5.6h3.3A1.6 1.6 0 0 0 19.4 20v-6.37h2.02a1 1 0 0 0 .68-1.73L12 2.6Z"/></svg></button>
-      <button class="sq" data-go="ranks" aria-label="Leaderboard"><svg viewBox="0 0 24 24"><path d="M6.2 2.6h11.6v2.1H21a1 1 0 0 1 1 1c0 3.2-1.9 5.8-4.7 6.5a5.9 5.9 0 0 1-3.5 2.6v2.4h2.4c.7 0 1.2.55 1.2 1.2v.8H6.6v-.8c0-.65.55-1.2 1.2-1.2h2.4v-2.4a5.9 5.9 0 0 1-3.5-2.6C3.9 11.5 2 8.9 2 5.7a1 1 0 0 1 1-1h3.2V2.6Zm0 4.2H4.2c.22 1.6.95 2.75 2 3.35V6.8Zm11.6 0v3.35c1.05-.6 1.78-1.75 2-3.35h-2Z"/><rect x="5" y="20.1" width="14" height="2.6" rx="1.3"/></svg></button>
+      <button class="sq" data-go="start" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg></button>
+      <button class="sq" data-go="ranks" aria-label="Leaderboard"><svg viewBox="0 0 24 24"><path d="M7 21h10M12 17v4"/><path d="M6 4h12v5a6 6 0 0 1-12 0Z"/><path d="M6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3"/></svg></button>
       <button class="ban play" id="again"><b>Run again</b><i id="playSub2"></i></button>
       <button class="ban play" id="fNext" hidden><b>Next issue</b></button>
     </div>
@@ -774,7 +916,7 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
 
   <div class="veil dayv" id="daily" hidden>
     <div class="mapTop">
-      <button class="rnd sm" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M16 3.9 6.8 11.1a1.15 1.15 0 0 0 0 1.8L16 20.1c.79.62 1.95.06 1.95-.9V4.8c0-.96-1.16-1.52-1.95-.9Z"/></svg></button>
+      <button class="rnd sm" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <span class="mt"><b>Daily missions</b><i id="dayDate">—</i></span>
     </div>
     <div class="dayScroll dayPad">
@@ -795,7 +937,7 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
 
   <div class="veil relv" id="relics" hidden>
     <div class="mapTop">
-      <button class="rnd sm" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M16 3.9 6.8 11.1a1.15 1.15 0 0 0 0 1.8L16 20.1c.79.62 1.95.06 1.95-.9V4.8c0-.96-1.16-1.52-1.95-.9Z"/></svg></button>
+      <button class="rnd sm" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <span class="mt"><b>Collectibles</b><i id="relHint">0 of 8 relics recovered</i></span>
     </div>
     <div class="dayScroll dayPad"><div class="relGrid" id="relGrid"></div>
@@ -826,7 +968,7 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
     <button class="ban play" id="resumeB"><b>Resume</b></button>
     <div class="ebtns">
       <button class="sq" id="restartB" aria-label="Restart this run"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
-      <button class="sq" id="quitB" aria-label="Quit to menu"><svg viewBox="0 0 24 24"><path d="M12 2.6 1.9 11.9a1 1 0 0 0 .68 1.73H4.6V20a1.6 1.6 0 0 0 1.6 1.6h3.3V16h5v5.6h3.3A1.6 1.6 0 0 0 19.4 20v-6.37h2.02a1 1 0 0 0 .68-1.73L12 2.6Z"/></svg></button>
+      <button class="sq" id="quitB" aria-label="Quit to menu"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg></button>
     </div>
     <p class="hint">Escape or P also pauses.</p>
   </div></div>
@@ -865,7 +1007,7 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
 
   <div class="veil shopv" id="store" hidden><div class="in">
     <div class="shopHead">
-      <button class="rnd sm" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M16 3.9 6.8 11.1a1.15 1.15 0 0 0 0 1.8L16 20.1c.79.62 1.95.06 1.95-.9V4.8c0-.96-1.16-1.52-1.95-.9Z"/></svg></button>
+      <button class="rnd sm" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <b>Music</b>
       <span class="pill"><span class="pi sh">◆</span><b class="shv">0</b></span>
     </div>
@@ -899,7 +1041,7 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
 
   <div class="veil shopv" id="skins" hidden><div class="in">
     <div class="shopHead skinHead">
-      <button class="rnd sm" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M16 3.9 6.8 11.1a1.15 1.15 0 0 0 0 1.8L16 20.1c.79.62 1.95.06 1.95-.9V4.8c0-.96-1.16-1.52-1.95-.9Z"/></svg></button>
+      <button class="rnd sm" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <b>Skins</b>
       <span class="pill"><span class="pi sh">◆</span><b class="shv">0</b></span>
     </div>
