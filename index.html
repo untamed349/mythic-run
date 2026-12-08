@@ -982,7 +982,7 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
       <li><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="#45c8d8"/></svg><span><b>Storm</b> — a diamond. Lays a middle stone.</span></li>
       <li><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#ffc94a"/></svg><span><b>Sun</b> — a circle. Lays a high stone.</span></li>
     </ul>
-    <p class="hint">Strike the matching drum as the rune crosses the glowing line. The first bar is a free warm-up.</p>
+    <p class="hint">AG tore the roads apart. Strike the drum a break calls for as it crosses the line and the relic mends it. The first bar is free.</p>
     <button class="ban play" id="coachGo"><b>Play the tutorial</b></button>
     <button class="lk" id="coachSkip">Skip to chapter 1</button>
   </div></div>
@@ -997,7 +997,7 @@ body.inmenu #stage{border-color:transparent;border-radius:0}
     <span class="lbl">How to play</span>
     <button class="lk" id="tutB">Play the tutorial</button>
     <ul class="rules">
-      <li><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="#45c8d8"/></svg><span>Each rune is a note of the song. Strike its drum as it crosses the line.</span></li>
+      <li><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="#45c8d8"/></svg><span>The road is already there and torn open. Each break names the drum that mends it.</span></li>
       <li><svg viewBox="0 0 40 40"><path d="M4 20 16 8v7h20v10H16v7z" fill="#ff5436"/></svg><span>AG hunts you from behind, a step closer for every life it takes. A flawless phrase buys one back.</span></li>
       <li><svg viewBox="0 0 40 40"><rect x="4" y="16" width="32" height="9" rx="3" fill="#ffc94a"/></svg><span>Hits keep the melody playing and lay the road. Misses mute it and crack the road.</span></li>
       <li><svg viewBox="0 0 40 40"><path d="M20 2l4 11 11-5-5 11 9 5-11 3 2 11-10-6-10 6 2-11-11-3 9-5-5-11 11 5z" fill="#efe9ff"/></svg><span>A thorn beside a rune punishes the wrong drum.</span></li>
@@ -1101,13 +1101,13 @@ const bestKey=(g,d)=>g.id+((d===undefined?diff:d)===1?'':'|'+DIFFS[d===undefined
 /* The tutorial is nine short lessons, each two bars of sixteen steps. A digit is the drum
    the rune calls for, a dot is a rest. Nothing here can hurt you. */
 const TUTOR=[
- {t:'Earth',b:'A square rune calls the red drum. Strike it as the rune crosses the glowing line.',bars:['0...0...0...0...','0...0...0...0...']},
- {t:'Storm',b:'A diamond calls the blue drum, and the stone it lays sits a step higher.',bars:['1...1...1...1...','1...1...1...1...']},
- {t:'Sun',b:'A circle calls the yellow drum, and the highest stone of the three.',bars:['2...2...2...2...','2...2...2...2...']},
- {t:'All three',b:'The rune names the drum. The drum decides where the road goes next.',bars:['0...1...2...1...','0...2...1...0...']},
- {t:'On the beat',b:'Dead on the line reads Perfect and pays double. Early or late still lays the stone.',bars:['0.1.2.1.0.1.2.1.','0.2.1.2.0.1.2.0.']},
+ {t:'Earth',b:'A chasm in the deck calls the red drum. Strike as it reaches the line and stone slams across it.',bars:['0...0...0...0...','0...0...0...0...']},
+ {t:'Storm',b:'A severed span calls the blue drum. Lightning arcs the gap, a step higher than the stone.',bars:['1...1...1...1...','1...1...1...1...']},
+ {t:'Sun',b:'AG growth calls the yellow drum. It burns off and leaves the highest deck of the three.',bars:['2...2...2...2...','2...2...2...2...']},
+ {t:'All three',b:'The break names the drum. Mend it before his foot lands, or he goes through the hole.',bars:['0...1...2...1...','0...2...1...0...']},
+ {t:'On the beat',b:'Dead on the line reads Perfect and pays double. Early or late still mends the break.',bars:['0.1.2.1.0.1.2.1.','0.2.1.2.0.1.2.0.']},
  {t:'Keep the chain',b:'Ten clean in a row doubles your score. Thirty and the runner starts showing off.',bars:['0121012101210121','2101210121012102']},
- {t:'Thorns',b:'A thorn waits beside the rune. Strike the drum the rune shows and it cannot touch you.',bars:['0...2...1...2...','0...1...2...1...'],thorn:1},
+ {t:'Thorns',b:'A thorn waits beside the break. Strike the drum the break calls for and it cannot touch you.',bars:['0...2...1...2...','0...1...2...1...'],thorn:1},
  {t:'The hunter',b:'AG is behind you, and it moves on your lives: lose one and it gains ground, lose the last and it has you.',bars:['0.1.2.1.0.1.2.1.','0.1.2.1.0.2.1.0.'],hunt:1.8},
  {t:'Go',b:'That is the whole game. Name the drum, keep the chain, and a flawless phrase buys a life back.',bars:['0.1.2.1.0.1.2.1.','0.1.2.0.........'],hunt:5.2}
 ];
@@ -1429,7 +1429,7 @@ function reset(idle){
      limit:(!idle&&st)?sect:0,tailed:false,misses:0,done:false,
      th:th,sky:pal?pal.sky:g.sky,ac:pal?pal.ac:g.sky[2],crew:st?{body:st.body,scarf:st.scarf,hue:CREWHUE[si],glow:si===BOSS?'rainbow':0}:null,
      hunt:!idle&&!tut,shift:0,total:0,gap:gapFor(HEARTS),gapT:0,tutHold:null,
-     heat:0,drawT:0,flash:null,kick:null,multT:-9,bestStreak:0,caught:false,teach:null,teachPtr:0,
+     heat:0,drawT:0,flash:null,kick:null,multT:-9,bestStreak:0,stumI:-1,caught:false,teach:null,teachPtr:0,
      paused:false,pauseT:0,nextTrick:0,maxH:HEARTS,
      hearts:HEARTS,perf:0,found:[],score:0,streak:0,chants:0,hits:0,sh:0,lastH:1,trick:null,tIdx:-99,dts:[],floats:[],parts:[],banner:null,shake:-9,endT:0,rings:[]};
   for(let k=0;k<8;k++){G.steps.push({t:G.nextT,iv,k,barN:0,count:true,note:-1,d:1,haz:[0,0,0],state:idle?'carry':'rest',h:1,q:'',bt:-9,ph:null,end:false});G.nextT+=iv}
@@ -1948,6 +1948,41 @@ function forming(x,y,col,k){
   cx.beginPath();cx.ellipse(x,y+9,11+k*58,4+k*17,0,0,6.283);cx.stroke();
   cx.globalAlpha=1;
 }
+/* The road through every chapter is already built. AG has torn three kinds of hole in it, and
+   each kind names the drum that mends it, so you read the ruin coming rather than a bare symbol. */
+function damage(x,y,kind,t,i,dead){
+  const w=colW-2,hw=w/2,c=C[kind],a=dead?0.5:1;
+  cx.save();cx.translate(x,y);cx.globalAlpha=a;
+  cx.fillStyle=dead?'#1b1636':'#2b2550';
+  rr(-hw,1,9,13,3);cx.fill();rr(hw-9,1,9,13,3);cx.fill();
+  cx.fillStyle=rgba(c,dead?0.22:0.6);cx.fillRect(-hw,1,9,2);cx.fillRect(hw-9,1,9,2);
+  cx.fillStyle='rgba(3,1,9,.93)';cx.fillRect(-hw+8,2,w-16,18);
+  if(kind===0){
+    /* a chasm: the deck has fallen away and is still falling */
+    cx.strokeStyle=rgba(c,0.5*a);cx.lineWidth=1.6;cx.beginPath();
+    cx.moveTo(-hw+8,2);cx.lineTo(-hw+12,9);cx.lineTo(-hw+9,15);
+    cx.moveTo(hw-8,2);cx.lineTo(hw-13,8);cx.lineTo(hw-9,16);cx.stroke();
+    if(!dead&&!reduce)for(let k=0;k<3;k++){const ph=(t*0.85+i*0.37+k*0.34)%1;
+      cx.globalAlpha=(1-ph)*0.75;cx.fillStyle=c;cx.fillRect(-8+k*7,4+ph*26,2.5,3.5)}
+  }else if(kind===1){
+    /* a severed span: the torn ends reach for each other and cannot close */
+    cx.strokeStyle=rgba(c,(0.45+0.45*Math.abs(Math.sin(t*9+i)))*a);cx.lineWidth=1.5;
+    cx.beginPath();cx.moveTo(-hw+8,9);
+    for(let k=1;k<=4;k++)cx.lineTo(-hw+8+(w-16)*k/4,9+(k%2?-4.5:4.5)*Math.sin(t*7+k*1.7+i));
+    cx.stroke();
+    cx.fillStyle=rgba(c,0.85*a);cx.fillRect(-hw+6,7,3,5);cx.fillRect(hw-9,7,3,5);
+  }else{
+    /* AG growth: black matter has eaten the deck and is still climbing out of it */
+    for(let k=0;k<4;k++){
+      const px=-hw+9+k*(w-18)/3.4,ht=8+5*Math.sin(t*2.2+k*1.3+i);
+      cx.fillStyle='rgba(12,4,20,.96)';
+      cx.beginPath();cx.moveTo(px,18);cx.lineTo(px+3.4,18-ht);cx.lineTo(px+6.8,18);cx.closePath();cx.fill();
+      cx.strokeStyle=rgba(c,0.5*a);cx.lineWidth=1.1;
+      cx.beginPath();cx.moveTo(px+1,18);cx.lineTo(px+3.4,18-ht);cx.stroke();
+    }
+  }
+  cx.globalAlpha=1;cx.restore();
+}
 function broken(x,y,cursed){
   const w=colW-2;
   cx.save();cx.translate(x-w/2,y);
@@ -1993,7 +2028,14 @@ function rune(d,x,y,r,t,near,relic){
 }
 function colH(i){if(i<0)return 1;const s=G.steps[i];return s&&s.state!=='rest'&&s.state!=='pending'?s.h:G.lastH}
 /* The thin slabs of a rest stretch sit 4px lower than a carved stone, so the runner's feet follow them down. */
-function colDrop(i){if(i<0)return 4;const s=G.steps[i];return s&&s.state==='carry'?4:0}
+function colDrop(i){
+  if(i<0)return 4;
+  const s=G.steps[i];if(!s)return 0;
+  if(s.state==='carry')return 4;
+  /* an unmended break is a hole in the deck: he drops into it and climbs out the far side */
+  if(s.state==='cracked'||s.state==='cursed')return 17;
+  return 0;
+}
 function runY(p){const a=Math.floor(p),f=p-a,ya=topY(colH(a))+colDrop(a),yb=topY(colH(a+1))+colDrop(a+1),e=f*f*(3-2*f);
   return ya+(yb-ya)*e-Math.sin(Math.PI*f)*(Math.abs(ya-yb)>5?15:1.5)}
 /* Acrobatics: once the multiplier reaches x3 the runner stops merely running. */
@@ -2070,11 +2112,12 @@ function heroFrame(t,name,sk,alpha,k,rim){
   if(rim&&!sk.glow){cx.shadowBlur=0;cx.drawImage(im,f[0],f[1],f[2],f[3],-f[4]*k,-f[5]*k,f[2]*k,f[3]*k)}
   cx.shadowBlur=0;
 }
-function human(t,pos,rx,ry,sk,alpha,ghost,tr,still,hop,lift){
+function human(t,pos,rx,ry,sk,alpha,ghost,tr,still,hop,lift,stum){
   if(!HERO.ok){stick(t,pos,rx,ry-(lift||0),sk,alpha,ghost,tr&&tr.k==='flip'?tr:null,still);return}
   let name,bob=0;
   if(tr){const q=SEQ[tr.k];name=q[Math.min(q.length-1,Math.floor(tr.u*q.length))]}
   else if(still)name=SEQ.idle[Math.floor(t*5)%SEQ.idle.length];
+  else if(stum){const q=SEQ.slide;name=q[Math.min(q.length-1,Math.floor(stum*q.length))]}
   else if(hop){const q=SEQ.leap,u=Math.max(0,Math.min(0.999,(hop-0.12)/0.78));name=q[Math.floor(u*q.length)]}
   else{
     /* One footfall per step: the six frames run reach, flight, contact, gather, tuck, passing,
@@ -2525,8 +2568,15 @@ function draw(t){
     if(i>=0&&!s)continue;
     const st=s?s.state:'carry';
     if(x>buildX&&s&&s.k%2===0){cx.fillStyle=INK;cx.globalAlpha=s.k===0?0.26:0.1;cx.fillRect(x-0.5,baseY+26,1,s.k===0?13:7);cx.globalAlpha=1}
-    if(st==='rest')continue;
+    if(st==='rest'){
+      /* deck that is whole but not yet lit by a drum of yours */
+      const ry2=topY(colH(i));
+      cx.fillStyle='#39336a';rr(x-colW/2,ry2+4,colW-2,7,3);cx.fill();
+      cx.fillStyle='rgba(255,255,255,.1)';rr(x-colW/2,ry2+4,colW-2,2,1);cx.fill();
+      continue;
+    }
     if(st==='pending'){
+      damage(x,topY(colH(i)),s.d,t,i,false);
       for(let h=0;h<3;h++)if(s.haz[h])thorn(x,topY(h)+6,colW*0.32,t+i);
       const near=Math.max(0,1-Math.abs(i-pos)/1.5);
       rune(s.d,x,topY(s.d)-18+Math.sin(t*2.6+i)*2.5,colW*0.26*(1+near*0.22),t,near,s.relic);
@@ -2543,7 +2593,11 @@ function draw(t){
       cx.save();cx.translate(x,y+9);cx.scale(1+0.45*q,1-0.4*q);cx.translate(-x,-(y+9));
       stone(x,y,col,st,s&&s.q,false);cx.restore();
       forming(x,y,C[h],k);
-    }else stone(x,y,col,st,s&&s.q,cracked||cursed);
+    }else if(cracked||cursed){
+      /* a break you did not mend stays a break, and he has to go through it */
+      damage(x,y,s.d,t,i,true);
+      if(cursed)thorn(x,y+9,colW*0.2,t+i);
+    }else stone(x,y,col,st,s&&s.q,false);
     if(st==='built'&&heat>0.04&&!cracked&&!cursed){
       cx.fillStyle=C[h];
       cx.globalAlpha=0.1*heat;cx.fillRect(x-colW/2-1,y-7,colW,14);
@@ -2551,7 +2605,6 @@ function draw(t){
       cx.globalAlpha=0.5*heat;cx.fillRect(x-colW/2+2,y-1.5,colW-6,3);
       cx.globalAlpha=1;
     }
-    if(cracked||cursed)broken(x,y,cursed);
   }
   /* the gate: twin pillars and a beam of light on the beat */
   if(!G.idle){
@@ -2576,7 +2629,11 @@ function draw(t){
   const pa=Math.floor(pos+ro),pf=pos+ro-pa,hop=(!tr&&colH(pa)!==colH(pa+1)&&pf>0.12&&pf<0.9)?pf:0;
   if(!reduce&&!tr)for(let k=Math.round(2+heat);k>=1;k--)
     human(t,pos-k*0.2,rx-k*6.5,runY(pos+ro-k*0.2),sk,(0.09+0.15*heat)*(1-k*0.18),true,null,false,false,0);
-  human(t,pos,rx,runY(pos+ro),sk,1,false,tr,false,hop,trickLift(tr));
+  const bi=Math.floor(pos+ro),bst=bi>=0?G.steps[bi]:null;
+  const stum=(!G.idle&&bst&&(bst.state==='cracked'||bst.state==='cursed'))
+    ?Math.max(0,Math.min(0.999,(pos+ro)-bi)):0;
+  if(stum&&G.stumI!==bi){G.stumI=bi;burst(rx,runY(pos+ro)+8,'#8a83b5',9)}
+  human(t,pos,rx,runY(pos+ro),sk,1,false,tr,false,stum?0:hop,trickLift(tr),stum);
   const enc=G.hunt?Math.max(0,1-G.gap/GAPMAX):0;
   if(G.hunt)hunter(t,8+enc*(rx-2)+Math.sin(t*1.6)*2.5*enc,runY(pos+ro),enc);
   for(const q of G.parts){
@@ -2638,7 +2695,7 @@ function draw(t){
     if(ap<8){cx.fillStyle=INK;cx.globalAlpha=ap<0?0.9:0.35+0.65*pulse;cx.font='800 '+Math.min(64,H*0.22)+'px Cinzel,Georgia,serif';
       cx.fillText(ap<0?'Ready':String(4-Math.floor(ap/2)),W/2,H*0.36);cx.globalAlpha=1}
     else if(ap<25&&!bn&&!G.tut){cx.fillStyle=INK;cx.globalAlpha=0.75;cx.font='600 13px Outfit,system-ui,sans-serif';
-      cx.fillText('Warm-up. Play each note as it crosses the line.',W/2,28);cx.globalAlpha=1}
+      cx.fillText('Warm-up. Mend each break as it reaches the line.',W/2,28);cx.globalAlpha=1}
   }
   teachCard(t);
   cx.textAlign='left';
